@@ -1,0 +1,80 @@
+* { box-sizing:border-box }
+html { font-family:"Segoe UI",Arial,sans-serif; -webkit-text-size-adjust:100% }
+body,h1,h2,p,ul { margin:0 }
+body { --serif:Georgia,"Times New Roman",serif; --pad:6cqw; background:var(--frame); color:var(--ink) }
+.lune { --frame:#041d20; --page:#052d30; --ink:#fff9ec; --accent:#f5d199; --line:#497073; --button:#f5d199; --on:#052d30; --mark:#fff; color-scheme:dark }
+
+
+header,main,footer { width:min(100%,520px); margin:auto }
+header,footer { text-align:center; background:var(--page) }
+header span { display:none }
+header strong { display:block; background:var(--button); color:var(--on); padding:calc(8px + env(safe-area-inset-top)) 0 8px; letter-spacing:.06em; font-size:15px }
+footer { padding:16px 5% calc(20px + env(safe-area-inset-bottom)); font-size:14px; line-height:1.45; border-top:1px solid var(--line) }
+footer p { margin:5px auto 0; max-width:390px }
+main,.glass { container-type:inline-size }
+article { position:relative; isolation:isolate; padding:2cqw var(--pad) 7cqw; display:flex; flex-direction:column; justify-content:space-between; gap:4cqw; min-height:min(190cqw,calc(100svh - 40px)); font-size:clamp(16px,5cqw,24px); background:var(--page) }
+article>* { flex:none; min-width:0 }
+article:lang(ko) { word-break:keep-all }
+h1,h2 { text-wrap:balance; font-weight:400; line-height:1.1 }
+h1 { font:normal 13cqw/1.12 var(--serif); letter-spacing:-.05em }
+a,button { font:inherit; border:none; color:inherit; text-decoration:none; background:none; padding:0; touch-action:manipulation; -webkit-tap-highlight-color:#bda17445 }
+a,button,nav span { display:flex; align-items:center; justify-content:center; gap:2cqw; min-height:44px }
+button:enabled { cursor:pointer }
+button:disabled { opacity:1; cursor:default; -webkit-text-fill-color:currentColor }
+:focus-visible { outline:3px solid currentColor; outline-offset:3px }
+h1:focus { outline:none }
+a:focus-visible,button:focus-visible { outline-color:var(--ink) }
+a:hover,button:enabled:hover { text-decoration:underline; text-underline-offset:.18em }
+svg { width:1.15em; height:1.15em; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round; flex:none }
+nav,.languages,.actions,.cta,.menuTitle,.contact,li,.options { display:flex; align-items:center }
+nav,.menuTitle,.cta { justify-content:space-between }
+nav { font-weight:600; font-size:max(4.7cqw,16px); gap:1cqw }
+nav a,nav span { gap:1.6cqw }
+nav a svg,nav span svg { color:var(--accent) }
+.languages button { min-width:44px; font-size:max(4.25cqw,15px); position:relative }
+.languages [aria-pressed=true] { color:var(--accent); font-weight:750 }
+.languages [aria-pressed=true]::after { content:""; position:absolute; top:87%; width:1.25em; height:2px; background:currentColor }
+.intro { line-height:1.35; text-wrap:balance; font-size:5.25cqw }
+.photo { display:block; object-fit:cover; width:100%; height:auto }
+.cta,.actions button { min-height:max(48px,14.8cqw); font-size:5.55cqw; font-weight:650; background:var(--button); color:var(--on); padding:0 5cqw; border-radius:var(--radius,0) }
+.cta svg { width:1.46em; height:1.4em; stroke-width:1.5 }
+.actions { gap:3cqw }
+.actions button { flex:1; padding:0; font-size:5.1cqw; border:1.5px solid var(--button) }
+.actions button+button { background:transparent; color:var(--ink) }
+.contact { gap:3cqw; font-size:5.75cqw; line-height:1.4 }
+.contact strong { font-size:5cqw; color:var(--accent); font-weight:600; flex:none }
+.tel { display:block; font-weight:650; letter-spacing:.02em; font-variant-numeric:tabular-nums }
+.menuTitle p { color:var(--accent); font-weight:500; font-size:5.25cqw; text-align:right; max-width:43%; text-wrap:balance }
+.menuTitle h1 { flex:none }
+ul { padding:0; list-style:none }
+li { gap:4cqw; font-size:5.8cqw; font-weight:500; min-height:17cqw; border-bottom:1px solid var(--line); line-height:1.25; padding:2cqw 0 }
+li svg { width:8.6cqw; height:8.6cqw; stroke-width:1.3; color:var(--accent) }
+.watermark { position:absolute; pointer-events:none; user-select:none; top:48%; left:50%; transform:translate(-50%,-50%) rotate(-34deg); font:bold 11.3cqw/1 Arial,sans-serif; white-space:nowrap; color:var(--mark); opacity:.115; z-index:3 }
+
+
+.lune .cover { position:relative; margin-inline:calc(-1 * var(--pad)); padding:1.5cqw var(--pad) 0; min-height:110cqw }
+.cover h1 { font:normal 15.9cqw/1.12 "Times New Roman",serif; letter-spacing:-.055em }
+.cover .intro { margin-top:2cqw; color:var(--accent); font-weight:500; font-size:5.65cqw }
+.cover .photo { position:absolute; inset:auto 0 0; height:99cqw; z-index:-1; mask-image:linear-gradient(transparent,#000 26%,#000 82%,transparent) }
+.lune nav { color:var(--accent) }
+.lune .home nav span { font-size:4.45cqw; white-space:nowrap }
+.lune nav button:not([aria-pressed=true]) { color:var(--ink) }
+.cities .options { border-bottom:1px solid var(--line) }
+.cities button { flex:1; min-height:max(44px,14cqw); position:relative; font:normal 7.8cqw/1.1 "Times New Roman",serif }
+.cities button[aria-pressed=true] { color:var(--accent) }
+.cities button[aria-pressed=true]::after { content:""; position:absolute; bottom:-1px; width:100%; height:3px; background:currentColor }
+.cities .contact { text-align:center; justify-content:center; margin-top:4cqw; line-height:1.55 }
+.cities .tel { font-size:6.3cqw }
+.lune .menu { background:radial-gradient(ellipse at top left,#115052 0%,transparent 58%),var(--page) }
+.lune li { min-height:21cqw; font:normal 7.2cqw/1.24 "Times New Roman",serif; gap:5cqw }
+.lune li svg { width:10cqw; height:10cqw; stroke-width:1.1 }
+.lune .menuTitle { padding-bottom:3cqw; border-bottom:1px solid var(--accent) }
+
+
+.lune .cover h1{font-size:14cqw}.lune .menuTitle h1{font-size:10cqw}.menuTitle p{font-size:4.1cqw}
+.lune li{font-size:6cqw;gap:3cqw}.lune li b{margin-left:auto;color:var(--accent);font:600 5cqw "Segoe UI",sans-serif}
+.lune .home nav span{font-size:4cqw}.languages button{min-width:42px}
+footer a{text-decoration:underline;color:var(--accent)}.actions button{font-size:4.8cqw}
+dialog{max-width:min(85%,400px);background:var(--page);color:var(--ink);border:1px solid var(--accent);text-align:center}
+dialog button{margin:16px auto 0;background:var(--button);color:var(--on);padding:4px 24px}dialog::backdrop{background:#0009}
+@media(prefers-reduced-motion:no-preference){.enter{animation:arrive .3s ease-out}@keyframes arrive{from{opacity:.5;transform:translateY(8px)}}}
